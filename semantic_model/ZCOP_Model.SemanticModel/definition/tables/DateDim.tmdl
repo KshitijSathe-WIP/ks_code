@@ -1,0 +1,65 @@
+table DateDim
+	lineageTag: 8f25a2f9-a95e-4519-936b-cd60423a91bf
+
+	column Date
+		dataType: dateTime
+		lineageTag: 26c0c0ce-434a-4ae3-813f-89b6d7b1a25b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Variation
+			isDefault
+			relationship: fc696270-ecb0-4d8e-96cd-4ee8f3e77130
+			defaultHierarchy: LocalDateTable_391cac90-0e1b-4f57-90b7-728cc1a15c0f.'Date Hierarchy'
+
+	column Year
+		dataType: int64
+		lineageTag: 69e333f7-49ca-4c30-8cde-222ebe2f3dd5
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthNo
+		dataType: int64
+		lineageTag: a68fb3cd-4b05-4059-9113-d4b387e47391
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [MonthNo]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: string
+		lineageTag: 98f5a814-f0d8-4f17-897b-d7bd993bc32c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month]
+		sortByColumn: MonthNo
+
+	column Quarter
+		dataType: string
+		lineageTag: 7b0b254e-05a7-4d37-8588-769aef23eab9
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Quarter]
+
+	partition DateDim = calculated
+		mode: import
+		source =
+				ADDCOLUMNS (
+				    DISTINCT (
+				        UNION (
+				            SELECTCOLUMNS ( DATA_combined, "Date", DATA_combined[LOAD_DATE] ),
+				            SELECTCOLUMNS ( 'RU-RD_combined', "Date", 'RU-RD_combined'[LoadDate] ),
+				            SELECTCOLUMNS ( OIR, "Date", OIR[LoadDate] )
+				        )
+				    ),
+				    "Year", YEAR ( [Date] ),
+				    "MonthNo", MONTH ( [Date] ),
+				    "Month", FORMAT ( [Date], "MMMM" ),
+				    "Quarter", "Qtr " & INT ( ( MONTH ( [Date] ) + 2 ) / 3 )
+				)
+

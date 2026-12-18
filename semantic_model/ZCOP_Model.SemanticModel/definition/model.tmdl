@@ -1,0 +1,37 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-IN
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["DATA_combined","RU-RD_combined","OIR","Forecast","OrgMap","FeedFolder","FeedSite"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DATA_combined
+ref table RU-RD_combined
+ref table OIR
+ref table Forecast
+ref table DateDim
+ref table Dim_Month
+ref table Dim_Project
+ref table Dim_SOW
+ref table DateTableTemplate_58151965-4ed2-407f-ab66-fbdc18f8868c
+ref table LocalDateTable_dd89a475-1e50-4c89-afa9-f0a7bfa5aab1
+ref table LocalDateTable_511451ae-10f6-4be5-a356-edf7987e35ab
+ref table LocalDateTable_69426c15-2ade-4777-8b11-52c4aa359d3d
+ref table LocalDateTable_ab9a580f-e8f2-49a3-8ee9-96a57b9bc768
+ref table LocalDateTable_400d4fc5-5d23-4676-af2c-5841586fb647
+ref table LocalDateTable_d5e75cb0-9f5a-465e-b98e-e9aad1ae1f64
+ref table LocalDateTable_45ba7f0d-8b97-4155-a928-35bf7377ed6e
+ref table LocalDateTable_123cef08-fbe6-4333-8ea0-6255d5669f9a
+ref table LocalDateTable_ae0a2c83-1d4a-43d7-b5d0-ada083149c42
+ref table LocalDateTable_391cac90-0e1b-4f57-90b7-728cc1a15c0f
+ref table LocalDateTable_45a053b8-29b7-4006-9e41-555e0f832805
+ref table OrgMap
+

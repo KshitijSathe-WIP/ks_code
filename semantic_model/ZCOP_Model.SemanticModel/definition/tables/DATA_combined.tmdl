@@ -1,0 +1,187 @@
+table DATA_combined
+	lineageTag: 3931c116-fe23-4aa5-86e3-0ddad0eec9a4
+
+	measure 'Total HC' = DISTINCTCOUNT ( DATA_combined[EMP_CODE] )
+		formatString: #,0
+		displayFolder: Staffing
+		lineageTag: 1f2ee708-0d0d-4f1b-bd7f-28584138b68b
+
+	measure 'Billable HC' = SUM ( DATA_combined[NET_BILLED] )
+		formatString: #,0.00
+		displayFolder: Staffing
+		lineageTag: a7c6f48f-4a0c-40a6-9ec3-fe7ea59ba175
+
+	measure 'Offshore HC' = CALCULATE ( [Total HC], DATA_combined[ONS_OFF_FLAG] = "OFFSHORE" )
+		formatString: #,0
+		displayFolder: Staffing
+		lineageTag: 6aeed161-ff0c-4aec-a554-12673292809a
+
+	measure 'Onsite HC' = CALCULATE ( [Total HC], DATA_combined[ONS_OFF_FLAG] = "ODR" )
+		formatString: #,0
+		displayFolder: Staffing
+		lineageTag: 7ba8ae26-607a-4aa8-acd4-92f4e755e426
+
+	measure 'Latest Snapshot Date DATA' = CALCULATE ( MAX ( DATA_combined[LOAD_DATE] ), REMOVEFILTERS ( DateDim ) )
+		formatString: dd-MMM-yyyy
+		displayFolder: Staffing
+		lineageTag: 8de6f8af-28ac-487c-b164-dd9fc4a88d83
+
+	measure 'Latest Overall LOAD_DATE' = [Latest Snapshot Date DATA]
+		formatString: dd-MMM-yyyy
+		displayFolder: Staffing
+		lineageTag: a385bce3-d8f9-4920-8aef-9ac01506ec3e
+
+	measure 'Total HC (Latest Overall)' =
+			VAR SelectedDt = SELECTEDVALUE ( DateDim[Date] )
+			VAR DtToUse    = COALESCE ( SelectedDt, [Latest Snapshot Date DATA] )
+			RETURN
+			CALCULATE (
+			    [Total HC],
+			    KEEPFILTERS ( DateDim[Date] = DtToUse )
+			)
+		formatString: #,0
+		displayFolder: Staffing
+		lineageTag: 1e402c1e-4f19-434d-834f-86e28093f647
+
+	measure 'Billable HC (Latest Overall)' =
+			VAR SelectedDt = SELECTEDVALUE ( DateDim[Date] )
+			VAR DtToUse    = COALESCE ( SelectedDt, [Latest Snapshot Date DATA] )
+			RETURN
+			CALCULATE (
+			    [Billable HC],
+			    KEEPFILTERS ( DateDim[Date] = DtToUse )
+			)
+		formatString: #,0.00
+		displayFolder: Staffing
+		lineageTag: 2fc4f255-1f1f-4cc3-bd27-9724bc234174
+
+	measure 'Onsite HC (Latest Overall)' =
+			VAR SelectedDt = SELECTEDVALUE ( DateDim[Date] )
+			VAR DtToUse    = COALESCE ( SelectedDt, [Latest Snapshot Date DATA] )
+			RETURN
+			CALCULATE (
+			    [Onsite HC],
+			    KEEPFILTERS ( DateDim[Date] = DtToUse )
+			)
+		formatString: #,0
+		displayFolder: Staffing
+		lineageTag: 48d3cbfe-6285-449e-b475-1a33a01fd670
+
+	measure 'Offshore HC (Latest Overall)' =
+			VAR SelectedDt = SELECTEDVALUE ( DateDim[Date] )
+			VAR DtToUse    = COALESCE ( SelectedDt, [Latest Snapshot Date DATA] )
+			RETURN
+			CALCULATE (
+			    [Offshore HC],
+			    KEEPFILTERS ( DateDim[Date] = DtToUse )
+			)
+		formatString: #,0
+		displayFolder: Staffing
+		lineageTag: d7fbaae9-37d1-41d3-a6c2-d2a64ef30ef7
+
+	column LOAD_DATE
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 54ed08f2-f69f-43fa-840f-47fe0d21969e
+		summarizeBy: none
+		sourceColumn: LOAD_DATE
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column EMP_CODE
+		dataType: string
+		lineageTag: fb592fb7-1f35-4ca6-b2cd-c9dd351b0f3b
+		summarizeBy: none
+		sourceColumn: EMP_CODE
+
+	column PROJECT_CODE
+		dataType: string
+		lineageTag: f4894251-ac2e-4a3c-b0bb-9aece7847526
+		summarizeBy: none
+		sourceColumn: PROJECT_CODE
+
+	column CAREER_BAND
+		dataType: string
+		lineageTag: 66c2b578-185a-4e26-af49-a534d0e6b81c
+		summarizeBy: none
+		sourceColumn: CAREER_BAND
+
+	column NET_BILLED
+		dataType: double
+		lineageTag: bd34ad04-60da-423c-a383-0fcb00a96500
+		summarizeBy: sum
+		sourceColumn: NET_BILLED
+
+	column SLDU
+		dataType: string
+		lineageTag: 509c093f-8484-47ea-b1fd-c2fa2d2da75d
+		summarizeBy: none
+		sourceColumn: SLDU
+
+	column TM_NAME
+		dataType: string
+		lineageTag: 3ab66f81-3b6b-44bd-b9ae-cc4ea7150729
+		summarizeBy: none
+		sourceColumn: TM_NAME
+
+	column PM_NAME
+		dataType: string
+		lineageTag: 892fb242-f087-4522-b5cf-fdcbaf0cb863
+		summarizeBy: none
+		sourceColumn: PM_NAME
+
+	column LOB
+		dataType: string
+		lineageTag: f8b2e884-421c-45dd-92d8-6b718a6f5da1
+		summarizeBy: none
+		sourceColumn: LOB
+
+	column CIO
+		dataType: string
+		lineageTag: 82395244-2c7e-45e5-9581-6814910d6abd
+		summarizeBy: none
+		sourceColumn: CIO
+
+	column ONS_OFF_FLAG
+		dataType: string
+		lineageTag: 4e496ef0-d5bc-4326-af2b-e9363f492ac4
+		summarizeBy: none
+		sourceColumn: ONS_OFF_FLAG
+
+	column SERVICE_LINE
+		dataType: string
+		lineageTag: e637a16d-9af5-4c84-80c7-8c645dced730
+		summarizeBy: none
+		sourceColumn: SERVICE_LINE
+
+	column SOW_NO
+		dataType: string
+		lineageTag: a49e33ce-2cc9-4875-bc59-daaba6a674f1
+		summarizeBy: none
+		sourceColumn: SOW_NO
+
+	column HOME_COUNTRY
+		dataType: string
+		lineageTag: 9ad9fd70-56c2-4ac8-967f-3843bdcfd776
+		summarizeBy: none
+		sourceColumn: HOME_COUNTRY
+
+	column OPPORTUNITY_ID
+		dataType: string
+		lineageTag: 3c719e33-b41f-48c6-a7e4-3d6dae1be8f1
+		summarizeBy: none
+		sourceColumn: OPPORTUNITY_ID
+
+	partition DATA_combined = m
+		mode: import
+		source =
+				let
+				    Files    = Table.SelectRows(SharePoint.Files(FeedSite, [ApiVersion = 15]), each Text.Contains([Folder Path], "/PI_Feed/staffing/") and [Extension] = ".csv" and not Text.StartsWith([Name], "_")),
+				    Parsed   = Table.AddColumn(Files, "Data", each Table.PromoteHeaders(Csv.Document([Content], [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true])),
+				    Combined = Table.Combine(Parsed[Data]),
+				    Typed    = Table.TransformColumnTypes(Combined, {{"LOAD_DATE", type date}, {"EMP_CODE", type text}, {"PROJECT_CODE", type text}, {"CAREER_BAND", type text}, {"NET_BILLED", type number}, {"SLDU", type text}, {"TM_NAME", type text}, {"PM_NAME", type text}, {"LOB", type text}, {"CIO", type text}, {"ONS_OFF_FLAG", type text}, {"SERVICE_LINE", type text}, {"SOW_NO", type text}, {"HOME_COUNTRY", type text}, {"OPPORTUNITY_ID", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

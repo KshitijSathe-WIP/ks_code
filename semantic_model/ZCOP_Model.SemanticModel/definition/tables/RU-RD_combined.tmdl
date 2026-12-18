@@ -1,0 +1,253 @@
+table RU-RD_combined
+	lineageTag: 3f144673-e407-4c13-8a59-8c8ea5a63110
+
+	measure 'RU Count' = COALESCE ( SUM ( 'RU-RD_combined'[RU_FTE] ), 0 )
+		formatString: #,0.00
+		displayFolder: Movement
+		lineageTag: 68ffa464-9496-4c63-a221-8845883cbdd8
+
+	measure 'RD Count' = COALESCE ( SUM ( 'RU-RD_combined'[RD_FTE] ), 0 )
+		formatString: #,0.00
+		displayFolder: Movement
+		lineageTag: 00415b42-e604-4294-bad6-16c04ef8d637
+
+	measure 'Net Movement' =
+			COALESCE (
+			    CALCULATE (
+			        SUM ( 'RU-RD_combined'[Count] ),
+			        'RU-RD_combined'[MovementType] IN { "Ramp Up", "Ramp Down" }
+			    ),
+			    0
+			)
+		formatString: #,0.00
+		displayFolder: Movement
+		lineageTag: a372a4de-c207-4cde-a610-6222152ec481
+
+	measure 'Unique Movers' = DISTINCTCOUNT ( 'RU-RD_combined'[EMP_CODE] )
+		formatString: #,0
+		displayFolder: Movement
+		lineageTag: 5350fad4-6d8c-44e0-9fb3-c00fbc60a7c2
+
+	measure 'Latest RU-RD Date' = CALCULATE ( MAX ( 'RU-RD_combined'[LoadDate] ), REMOVEFILTERS ( DateDim ) )
+		formatString: dd-MMM-yyyy
+		displayFolder: Movement
+		lineageTag: 4eb1941b-7d6b-43f1-8fe6-2f65465c46b6
+
+	measure 'Latest Snapshot Date' = [Latest RU-RD Date]
+		formatString: dd-MMM-yyyy
+		displayFolder: Movement
+		lineageTag: 7fe869d2-682f-4bbe-a999-18022f376f55
+
+	measure 'RU (Latest)' =
+			VAR d = [Latest RU-RD Date]
+			RETURN
+			COALESCE (
+			    CALCULATE ( [RU Count], REMOVEFILTERS ( DateDim ), 'RU-RD_combined'[LoadDate] = d ),
+			    0
+			)
+		formatString: #,0.00
+		displayFolder: Movement
+		lineageTag: b9cdcd7c-2a4f-4cfb-a55c-6b276b1db01d
+
+	measure 'RD (Latest)' =
+			VAR d = [Latest RU-RD Date]
+			RETURN
+			COALESCE (
+			    CALCULATE ( [RD Count], REMOVEFILTERS ( DateDim ), 'RU-RD_combined'[LoadDate] = d ),
+			    0
+			)
+		formatString: #,0.00
+		displayFolder: Movement
+		lineageTag: d7f40173-515f-452a-a0c2-0e56be85eecb
+
+	measure 'Net Movement (Latest)' =
+			VAR d = [Latest RU-RD Date]
+			RETURN
+			COALESCE (
+			    CALCULATE ( [Net Movement], REMOVEFILTERS ( DateDim ), 'RU-RD_combined'[LoadDate] = d ),
+			    0
+			)
+		formatString: #,0.00
+		displayFolder: Movement
+		lineageTag: 709f02cf-9745-44b6-84a3-13994cbd3ce4
+
+	measure 'As Of' = "as of " & FORMAT ( [Latest Snapshot Date], "dd-MM-yyyy" )
+		displayFolder: Movement
+		lineageTag: 7e4a3e90-2b43-4331-9739-a6d60680347a
+
+	measure 'TM Contributes?' = IF ( ABS ( [Net Movement] ) > 0, 1, 0 )
+		formatString: 0
+		displayFolder: Movement
+		lineageTag: cab4e946-8ba6-4efc-aad6-892a7d555a7e
+
+	column LOAD_DATE
+		dataType: string
+		lineageTag: dda9f138-4306-4b87-a4d7-46f0ab4c3f48
+		summarizeBy: none
+		sourceColumn: LOAD_DATE
+
+	column EMP_CODE
+		dataType: string
+		lineageTag: fd3be31e-b1f9-4fcb-8134-0729c536bd61
+		summarizeBy: none
+		sourceColumn: EMP_CODE
+
+	column EMP_NAME
+		dataType: string
+		lineageTag: c69a355c-88bb-4069-a99c-0b8e23492f0a
+		summarizeBy: none
+		sourceColumn: EMP_NAME
+
+	column EMPLOYEE_EMAIL_ID
+		dataType: string
+		lineageTag: 5823ecaf-e7fc-4101-b32e-9c16ee890f58
+		summarizeBy: none
+		sourceColumn: EMPLOYEE_EMAIL_ID
+
+	column PROJECT_CODE
+		dataType: string
+		lineageTag: 64de9d31-44eb-4ff6-a514-4173124bafd1
+		summarizeBy: none
+		sourceColumn: PROJECT_CODE
+
+	column CAREER_BAND
+		dataType: string
+		lineageTag: 876ba5ef-8f98-4aa9-b52e-7c4eb778606f
+		summarizeBy: none
+		sourceColumn: CAREER_BAND
+
+	column NET_BILLED
+		dataType: double
+		lineageTag: 57c2bfe3-7970-4c4d-8b30-2502903bb76b
+		summarizeBy: sum
+		sourceColumn: NET_BILLED
+
+	column BILLABLE_CATEGORY
+		dataType: string
+		lineageTag: 6b24d7f2-6249-4d73-be76-48c2f29815c0
+		summarizeBy: none
+		sourceColumn: BILLABLE_CATEGORY
+
+	column BILLABILITY_STATUS
+		dataType: string
+		lineageTag: c155554c-1885-4c1f-b188-193c9db22007
+		summarizeBy: none
+		sourceColumn: BILLABILITY_STATUS
+
+	column RU/RD
+		dataType: string
+		lineageTag: 8b712b45-12b7-407b-b27c-1bc0667056d4
+		summarizeBy: none
+		sourceColumn: RU/RD
+
+	column Count
+		dataType: double
+		lineageTag: 330cc8ee-2b0f-43b8-b774-772c99fdbc80
+		summarizeBy: sum
+		sourceColumn: Count
+
+	column 'Service Line'
+		dataType: string
+		lineageTag: 58f3e904-9ce5-4f76-822e-b0f61a2085ad
+		summarizeBy: none
+		sourceColumn: Service Line
+
+	column TM_NAME
+		dataType: string
+		lineageTag: 7345c2df-9327-4ef5-a71c-b2c490591134
+		summarizeBy: none
+		sourceColumn: TM_NAME
+
+	column PM_NAME
+		dataType: string
+		lineageTag: d92d521b-7d16-4e86-9c8a-898d99a2197f
+		summarizeBy: none
+		sourceColumn: PM_NAME
+
+	column Portfolio
+		dataType: string
+		lineageTag: cb745f61-24d7-482c-8b0f-476c33187f70
+		summarizeBy: none
+		sourceColumn: Portfolio
+
+	column ONS_OFF_FLAG
+		dataType: string
+		lineageTag: cd8659a7-8e86-4e5e-84ef-e3d7a65afbc4
+		summarizeBy: none
+		sourceColumn: ONS_OFF_FLAG
+
+	column DERIVED_EMP_CITY
+		dataType: string
+		lineageTag: 9d1b5167-77e0-4a6e-85ed-906057085c1a
+		summarizeBy: none
+		sourceColumn: DERIVED_EMP_CITY
+
+	column NGA_INDEX
+		dataType: string
+		lineageTag: 1a71426b-22be-4e80-847b-dfb36d875f81
+		summarizeBy: none
+		sourceColumn: NGA_INDEX
+
+	column Remarks
+		dataType: string
+		lineageTag: 6e48be99-1aae-47c0-8c82-3b4c11941195
+		summarizeBy: none
+		sourceColumn: Remarks
+
+	column LoadDate = DATEVALUE ( LEFT ( 'RU-RD_combined'[LOAD_DATE], 10 ) )
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 22f9f8cf-08b5-40ea-bb12-afea8cc845fb
+		summarizeBy: none
+
+	column MovementType =
+			VAR x = TRIM ( UPPER ( 'RU-RD_combined'[RU/RD] ) )
+			RETURN
+			SWITCH (
+			    TRUE (),
+			    x = "RU", "Ramp Up",
+			    x = "RD", "Ramp Down",
+			    CONTAINSSTRING ( x, "INCREASE" ), "Ramp Up",
+			    CONTAINSSTRING ( x, "DECREASE" ), "Ramp Down",
+			    "Other"
+			)
+		dataType: string
+		lineageTag: c5171b01-c225-4714-abe3-580879d994c5
+		summarizeBy: none
+
+	column IsRU = IF ( 'RU-RD_combined'[MovementType] = "Ramp Up", 1, 0 )
+		dataType: int64
+		lineageTag: c37fbaef-ef02-4790-9339-907d47bfb6f4
+		summarizeBy: none
+
+	column IsRD = IF ( 'RU-RD_combined'[MovementType] = "Ramp Down", 1, 0 )
+		dataType: int64
+		lineageTag: c6cb0a53-638c-46ab-82ab-5a8ce90bd9db
+		summarizeBy: none
+
+	column CountNum = 'RU-RD_combined'[Count]
+		dataType: double
+		lineageTag: 1757435e-60ba-46d2-b333-44476f09d7d8
+		summarizeBy: none
+
+	column RU_FTE = IF ( 'RU-RD_combined'[MovementType] = "Ramp Up", 'RU-RD_combined'[CountNum], BLANK () )
+		dataType: double
+		lineageTag: cf4b743d-cfad-49fa-a2ff-4f0f114cd29a
+		summarizeBy: none
+
+	column RD_FTE = IF ( 'RU-RD_combined'[MovementType] = "Ramp Down", ABS ( 'RU-RD_combined'[CountNum] ), BLANK () )
+		dataType: double
+		lineageTag: 03831fce-84b6-430d-8b70-676146588f5b
+		summarizeBy: none
+
+	partition RU-RD_combined = m
+		mode: import
+		source =
+				let
+				    Files    = Table.SelectRows(SharePoint.Files(FeedSite, [ApiVersion = 15]), each Text.Contains([Folder Path], "/PI_Feed/movement/") and [Extension] = ".csv" and not Text.StartsWith([Name], "_")),
+				    Parsed   = Table.AddColumn(Files, "Data", each Table.PromoteHeaders(Csv.Document([Content], [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true])),
+				    Combined = Table.Combine(Parsed[Data]),
+				    Typed    = Table.TransformColumnTypes(Combined, {{"LOAD_DATE", type text}, {"EMP_CODE", type text}, {"EMP_NAME", type text}, {"EMPLOYEE_EMAIL_ID", type text}, {"PROJECT_CODE", type text}, {"CAREER_BAND", type text}, {"NET_BILLED", type number}, {"BILLABLE_CATEGORY", type text}, {"BILLABILITY_STATUS", type text}, {"RU/RD", type text}, {"Count", type number}, {"Service Line", type text}, {"TM_NAME", type text}, {"PM_NAME", type text}, {"Portfolio", type text}, {"ONS_OFF_FLAG", type text}, {"DERIVED_EMP_CITY", type text}, {"NGA_INDEX", type text}, {"Remarks", type text}}, "en-US")
+				in
+				    Typed
+

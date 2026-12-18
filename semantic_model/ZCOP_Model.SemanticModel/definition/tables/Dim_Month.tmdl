@@ -1,0 +1,31 @@
+table Dim_Month
+	lineageTag: 40f497ed-91ae-4e87-b9f1-1fbdf71204fd
+
+	column Month
+		dataType: dateTime
+		lineageTag: f4dff7c6-db13-4474-9c51-3848f48fd7be
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month]
+
+		variation Variation
+			isDefault
+			relationship: 75232e79-0343-41b0-bf9f-7c03ea34567d
+			defaultHierarchy: LocalDateTable_45a053b8-29b7-4006-9e41-555e0f832805.'Date Hierarchy'
+
+	column Label
+		dataType: string
+		lineageTag: 28c9a96e-d6c4-44f6-b6f9-1d9e03d929b2
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Label]
+		sortByColumn: Month
+
+	partition Dim_Month = calculated
+		mode: import
+		source =
+				ADDCOLUMNS (
+				    DISTINCT ( SELECTCOLUMNS ( Forecast, "Month", Forecast[MonthStart] ) ),
+				    "Label", FORMAT ( [Month], "MMM yyyy" )
+				)
+

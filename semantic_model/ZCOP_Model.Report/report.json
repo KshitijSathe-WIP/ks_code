@@ -1,0 +1,359 @@
+{
+  "config": "{\"version\":\"5.66\",\"themeCollection\":{\"baseTheme\":{\"name\":\"CY24SU10\",\"version\":{\"visual\":\"2.6.0\",\"report\":\"3.1.0\",\"page\":\"2.3.0\"}}},\"activeSectionIndex\":0,\"linguisticSchemaSyncVersion\":2,\"objects\":{\"outspacePane\":[{\"properties\":{\"expanded\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}}]}}",
+  "layoutOptimization": 0,
+  "sections": [
+    {
+      "config": "{}",
+      "displayName": "Workforce",
+      "displayOption": 1,
+      "filters": "[]",
+      "height": 720.00,
+      "name": "ReportSection1",
+      "visualContainers": [
+        {
+          "config": "{\"name\":\"24d5aa327ac14284abe5\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20.454545454545244,\"y\":8.272727226076535,\"z\":4000,\"width\":305.45454545454544,\"height\":89.99999999999999,\"tabOrder\":4000}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"DATA_combined.Total HC (Latest Overall)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"DATA_combined\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"Total HC (Latest Overall)\"},\"Name\":\"DATA_combined.Total HC (Latest Overall)\"}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"labels\":[{\"properties\":{\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"20D\"}}}}}],\"categoryLabels\":[{\"properties\":{\"color\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":2,\"Percent\":-0.5}}}}},\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"10D\"}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Total HC (latest)'\"}}},\"fontColor\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":2,\"Percent\":-0.5}}}}},\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"12D\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 90.00,
+          "width": 305.45,
+          "x": 20.45,
+          "y": 8.27,
+          "z": 4000.00
+        },
+        {
+          "config": "{\"name\":\"7de79d919cdc404db254\",\"layouts\":[{\"id\":0,\"position\":{\"x\":10,\"y\":129.0909090909091,\"z\":8000,\"width\":620,\"height\":300.9090909090909,\"tabOrder\":8000}}],\"singleVisual\":{\"visualType\":\"lineChart\",\"projections\":{\"Category\":[{\"queryRef\":\"DateDim.Date\",\"active\":true}],\"Y\":[{\"queryRef\":\"DATA_combined.Total HC\"},{\"queryRef\":\"DATA_combined.Billable HC\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"DateDim\",\"Type\":0},{\"Name\":\"t1\",\"Entity\":\"DATA_combined\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"Date\"},\"Name\":\"DateDim.Date\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t1\"}},\"Property\":\"Total HC\"},\"Name\":\"DATA_combined.Total HC\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t1\"}},\"Property\":\"Billable HC\"},\"Name\":\"DATA_combined.Billable HC\"}]},\"drillFilterOtherVisuals\":true,\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Headcount trend'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 300.91,
+          "width": 620.00,
+          "x": 10.00,
+          "y": 129.09,
+          "z": 8000.00
+        },
+        {
+          "config": "{\"name\":\"7fb80fd03fed4ad68dc2\",\"layouts\":[{\"id\":0,\"position\":{\"x\":640.4545454545454,\"y\":8.272727226076535,\"z\":6000,\"width\":305,\"height\":90,\"tabOrder\":6000}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"DATA_combined.Onsite HC (Latest Overall)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"DATA_combined\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"Onsite HC (Latest Overall)\"},\"Name\":\"DATA_combined.Onsite HC (Latest Overall)\"}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"labels\":[{\"properties\":{\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"20D\"}}}}}],\"categoryLabels\":[{\"properties\":{\"color\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":2,\"Percent\":-0.5}}}}},\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"10D\"}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Onsite HC (latest)'\"}}},\"fontColor\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":2,\"Percent\":-0.5}}}}},\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"12D\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 90.00,
+          "width": 305.00,
+          "x": 640.45,
+          "y": 8.27,
+          "z": 6000.00
+        },
+        {
+          "config": "{\"name\":\"a9666f3cf14a4c01b09f\",\"layouts\":[{\"id\":0,\"position\":{\"x\":645.4545454545454,\"y\":540,\"z\":2000,\"width\":310,\"height\":49.99999999999999,\"tabOrder\":2000}}],\"singleVisual\":{\"visualType\":\"slicer\",\"projections\":{\"Values\":[{\"queryRef\":\"DATA_combined.CIO\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"DATA_combined\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"CIO\"},\"Name\":\"DATA_combined.CIO\"}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"data\":[{\"properties\":{\"mode\":{\"expr\":{\"Literal\":{\"Value\":\"'Dropdown'\"}}}}}],\"header\":[{\"properties\":{\"fontColor\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":1,\"Percent\":0}}}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'CIO'\"}}},\"fontColor\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":2,\"Percent\":-0.5}}}}},\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"12D\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 50.00,
+          "width": 310.00,
+          "x": 645.45,
+          "y": 540.00,
+          "z": 2000.00
+        },
+        {
+          "config": "{\"name\":\"d01a1354a4fd4e789b28\",\"layouts\":[{\"id\":0,\"position\":{\"x\":955.4545454545454,\"y\":471.81818181818176,\"z\":1000,\"width\":310,\"height\":49.99999999999999,\"tabOrder\":1000}}],\"singleVisual\":{\"visualType\":\"slicer\",\"projections\":{\"Values\":[{\"queryRef\":\"DATA_combined.LOB\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"DATA_combined\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"LOB\"},\"Name\":\"DATA_combined.LOB\"}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"data\":[{\"properties\":{\"mode\":{\"expr\":{\"Literal\":{\"Value\":\"'Dropdown'\"}}}}}],\"header\":[{\"properties\":{\"fontColor\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":1,\"Percent\":0}}}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'LOB'\"}}},\"fontColor\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":2,\"Percent\":-0.5}}}}},\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"12D\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 50.00,
+          "width": 310.00,
+          "x": 955.45,
+          "y": 471.82,
+          "z": 1000.00
+        },
+        {
+          "config": "{\"name\":\"d348398fc3f84030975d\",\"layouts\":[{\"id\":0,\"position\":{\"x\":955.4545454545454,\"y\":8.272727226076535,\"z\":7000,\"width\":315,\"height\":90,\"tabOrder\":7000}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"DATA_combined.Offshore HC (Latest Overall)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"DATA_combined\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"Offshore HC (Latest Overall)\"},\"Name\":\"DATA_combined.Offshore HC (Latest Overall)\"}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"labels\":[{\"properties\":{\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"20D\"}}}}}],\"categoryLabels\":[{\"properties\":{\"color\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":2,\"Percent\":-0.5}}}}},\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"10D\"}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Offshore HC (latest)'\"}}},\"fontColor\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":2,\"Percent\":-0.5}}}}},\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"12D\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 90.00,
+          "width": 315.00,
+          "x": 955.45,
+          "y": 8.27,
+          "z": 7000.00
+        },
+        {
+          "config": "{\"name\":\"df25c75ee7e143749ddd\",\"layouts\":[{\"id\":0,\"position\":{\"x\":10,\"y\":439.99999999999994,\"z\":10000,\"width\":630,\"height\":270,\"tabOrder\":10000}}],\"singleVisual\":{\"visualType\":\"pivotTable\",\"projections\":{\"Rows\":[{\"queryRef\":\"DATA_combined.PM_NAME\",\"active\":true}],\"Columns\":[{\"queryRef\":\"DATA_combined.ONS_OFF_FLAG\",\"active\":true}],\"Values\":[{\"queryRef\":\"DATA_combined.Total HC (Latest Overall)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"DATA_combined\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"PM_NAME\"},\"Name\":\"DATA_combined.PM_NAME\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"ONS_OFF_FLAG\"},\"Name\":\"DATA_combined.ONS_OFF_FLAG\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"Total HC (Latest Overall)\"},\"Name\":\"DATA_combined.Total HC (Latest Overall)\"}]},\"drillFilterOtherVisuals\":true,\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Headcount by project manager'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 270.00,
+          "width": 630.00,
+          "x": 10.00,
+          "y": 440.00,
+          "z": 10000.00
+        },
+        {
+          "config": "{\"name\":\"e22f6ab601ba47159f33\",\"layouts\":[{\"id\":0,\"position\":{\"x\":325.4545454545452,\"y\":8.272727226076535,\"z\":5000,\"width\":305,\"height\":90,\"tabOrder\":5000}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"DATA_combined.Billable HC (Latest Overall)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"DATA_combined\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"Billable HC (Latest Overall)\"},\"Name\":\"DATA_combined.Billable HC (Latest Overall)\"}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"labels\":[{\"properties\":{\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"20D\"}}}}}],\"categoryLabels\":[{\"properties\":{\"color\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":2,\"Percent\":-0.5}}}}},\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"10D\"}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Billable HC (latest)'\"}}},\"fontColor\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":2,\"Percent\":-0.5}}}}},\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"12D\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 90.00,
+          "width": 305.00,
+          "x": 325.45,
+          "y": 8.27,
+          "z": 5000.00
+        },
+        {
+          "config": "{\"name\":\"e6158ffc7bab491492ff\",\"layouts\":[{\"id\":0,\"position\":{\"x\":640,\"y\":129.0909090909091,\"z\":9000,\"width\":630,\"height\":300.9090909090909,\"tabOrder\":9000}}],\"singleVisual\":{\"visualType\":\"barChart\",\"projections\":{\"Category\":[{\"queryRef\":\"DATA_combined.LOB\",\"active\":true}],\"Y\":[{\"queryRef\":\"DATA_combined.Onsite HC (Latest Overall)\"},{\"queryRef\":\"DATA_combined.Offshore HC (Latest Overall)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"DATA_combined\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"LOB\"},\"Name\":\"DATA_combined.LOB\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"Onsite HC (Latest Overall)\"},\"Name\":\"DATA_combined.Onsite HC (Latest Overall)\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"Offshore HC (Latest Overall)\"},\"Name\":\"DATA_combined.Offshore HC (Latest Overall)\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"Onsite HC (Latest Overall)\"}}}]},\"drillFilterOtherVisuals\":true,\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Headcount by LOB: onsite vs offshore'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 300.91,
+          "width": 630.00,
+          "x": 640.00,
+          "y": 129.09,
+          "z": 9000.00
+        },
+        {
+          "config": "{\"name\":\"eb33fe137d164a43a49b\",\"layouts\":[{\"id\":0,\"position\":{\"x\":645.4545454545454,\"y\":471.81818181818176,\"z\":0,\"width\":310,\"height\":49.99999999999999,\"tabOrder\":0}}],\"singleVisual\":{\"visualType\":\"slicer\",\"projections\":{\"Values\":[{\"queryRef\":\"DateDim.Date\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"DateDim\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"Date\"},\"Name\":\"DateDim.Date\"}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"header\":[{\"properties\":{\"fontColor\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":1,\"Percent\":0}}}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Snapshot date'\"}}},\"fontColor\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":2,\"Percent\":-0.5}}}}},\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"12D\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 50.00,
+          "width": 310.00,
+          "x": 645.45,
+          "y": 471.82,
+          "z": 0.00
+        },
+        {
+          "config": "{\"name\":\"f5fc91e5403343b3a8db\",\"layouts\":[{\"id\":0,\"position\":{\"x\":960.9090909090909,\"y\":540,\"z\":3000,\"width\":300,\"height\":49.99999999999999,\"tabOrder\":3000}}],\"singleVisual\":{\"visualType\":\"slicer\",\"projections\":{\"Values\":[{\"queryRef\":\"DATA_combined.SERVICE_LINE\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"DATA_combined\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"SERVICE_LINE\"},\"Name\":\"DATA_combined.SERVICE_LINE\"}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"data\":[{\"properties\":{\"mode\":{\"expr\":{\"Literal\":{\"Value\":\"'Dropdown'\"}}}}}],\"header\":[{\"properties\":{\"fontColor\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":1,\"Percent\":0}}}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Service line'\"}}},\"fontColor\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":2,\"Percent\":-0.5}}}}},\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"12D\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 50.00,
+          "width": 300.00,
+          "x": 960.91,
+          "y": 540.00,
+          "z": 3000.00
+        }
+      ],
+      "width": 1280.00
+    },
+    {
+      "config": "{}",
+      "displayName": "Demand and Movement",
+      "displayOption": 1,
+      "filters": "[]",
+      "height": 720.00,
+      "name": "ReportSection2",
+      "ordinal": 2,
+      "visualContainers": [
+        {
+          "config": "{\"name\":\"00617c473da44931b664\",\"layouts\":[{\"id\":0,\"position\":{\"x\":265,\"y\":10,\"z\":1000,\"width\":245,\"height\":90,\"tabOrder\":1000}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"OIR.Aged Roles (>30 days)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"OIR\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"Aged Roles (>30 days)\"},\"Name\":\"OIR.Aged Roles (>30 days)\"}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"labels\":[{\"properties\":{\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"20D\"}}},\"color\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":1,\"Percent\":0}}}}}}}],\"categoryLabels\":[{\"properties\":{\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"10D\"}}},\"color\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":2,\"Percent\":-0.5}}}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Aged roles >30 days'\"}}},\"fontColor\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":2,\"Percent\":-0.5}}}}},\"heading\":{\"expr\":{\"Literal\":{\"Value\":\"'Heading2'\"}}},\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"12D\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 90.00,
+          "width": 245.00,
+          "x": 265.00,
+          "y": 10.00,
+          "z": 1000.00
+        },
+        {
+          "config": "{\"name\":\"2a95bcd73bc0415d885d\",\"layouts\":[{\"id\":0,\"position\":{\"x\":430,\"y\":110,\"z\":6000,\"width\":410,\"height\":260,\"tabOrder\":6000}}],\"singleVisual\":{\"visualType\":\"clusteredBarChart\",\"projections\":{\"Category\":[{\"queryRef\":\"OIR.SERVICE_LINE\",\"active\":true}],\"Y\":[{\"queryRef\":\"OIR.Open Roles (Latest)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"OIR\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"SERVICE_LINE\"},\"Name\":\"OIR.SERVICE_LINE\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"Open Roles (Latest)\"},\"Name\":\"OIR.Open Roles (Latest)\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"Open Roles (Latest)\"}}}]},\"drillFilterOtherVisuals\":true,\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Open roles by service line'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 260.00,
+          "width": 410.00,
+          "x": 430.00,
+          "y": 110.00,
+          "z": 6000.00
+        },
+        {
+          "config": "{\"name\":\"2b688c32d25247ffafab\",\"layouts\":[{\"id\":0,\"position\":{\"x\":10,\"y\":110,\"z\":5000,\"width\":410,\"height\":260,\"tabOrder\":5000}}],\"singleVisual\":{\"visualType\":\"clusteredColumnChart\",\"projections\":{\"Category\":[{\"queryRef\":\"OIR.Demand Age Bucket\",\"active\":true}],\"Y\":[{\"queryRef\":\"OIR.Open Roles (Latest)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"OIR\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"Demand Age Bucket\"},\"Name\":\"OIR.Demand Age Bucket\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"Open Roles (Latest)\"},\"Name\":\"OIR.Open Roles (Latest)\"}]},\"drillFilterOtherVisuals\":true,\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Open roles by age bucket'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 260.00,
+          "width": 410.00,
+          "x": 10.00,
+          "y": 110.00,
+          "z": 5000.00
+        },
+        {
+          "config": "{\"name\":\"33742577a18d4c03af12\",\"layouts\":[{\"id\":0,\"position\":{\"x\":850,\"y\":110,\"z\":7000,\"width\":420,\"height\":260,\"tabOrder\":7000}}],\"singleVisual\":{\"visualType\":\"clusteredColumnChart\",\"projections\":{\"Category\":[{\"queryRef\":\"DateDim.Date\",\"active\":true}],\"Y\":[{\"queryRef\":\"RU-RD_combined.RU Count\"},{\"queryRef\":\"RU-RD_combined.RD Count\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"DateDim\",\"Type\":0},{\"Name\":\"t1\",\"Entity\":\"RU-RD_combined\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"Date\"},\"Name\":\"DateDim.Date\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t1\"}},\"Property\":\"RU Count\"},\"Name\":\"RU-RD_combined.RU Count\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t1\"}},\"Property\":\"RD Count\"},\"Name\":\"RU-RD_combined.RD Count\"}]},\"drillFilterOtherVisuals\":true,\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Ramp-up and ramp-down by day'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 260.00,
+          "width": 420.00,
+          "x": 850.00,
+          "y": 110.00,
+          "z": 7000.00
+        },
+        {
+          "config": "{\"name\":\"3bcfb65122f241d3982f\",\"layouts\":[{\"id\":0,\"position\":{\"x\":10,\"y\":10,\"z\":0,\"width\":245,\"height\":90,\"tabOrder\":0}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"OIR.Open Roles (Latest)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"OIR\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"Open Roles (Latest)\"},\"Name\":\"OIR.Open Roles (Latest)\"}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"labels\":[{\"properties\":{\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"20D\"}}},\"color\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":1,\"Percent\":0}}}}}}}],\"categoryLabels\":[{\"properties\":{\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"10D\"}}},\"color\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":2,\"Percent\":-0.5}}}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Open roles (latest)'\"}}},\"fontColor\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":2,\"Percent\":-0.5}}}}},\"heading\":{\"expr\":{\"Literal\":{\"Value\":\"'Heading2'\"}}},\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"12D\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 90.00,
+          "width": 245.00,
+          "x": 10.00,
+          "y": 10.00,
+          "z": 0.00
+        },
+        {
+          "config": "{\"name\":\"9a1e312d759f46b993c0\",\"layouts\":[{\"id\":0,\"position\":{\"x\":520,\"y\":10,\"z\":2000,\"width\":245,\"height\":90,\"tabOrder\":2000}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"RU-RD_combined.RU (Latest)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"RU-RD_combined\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"RU (Latest)\"},\"Name\":\"RU-RD_combined.RU (Latest)\"}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"labels\":[{\"properties\":{\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"20D\"}}},\"color\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":1,\"Percent\":0}}}}}}}],\"categoryLabels\":[{\"properties\":{\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"10D\"}}},\"color\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":2,\"Percent\":-0.5}}}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Ramp-up (latest day)'\"}}},\"fontColor\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":2,\"Percent\":-0.5}}}}},\"heading\":{\"expr\":{\"Literal\":{\"Value\":\"'Heading2'\"}}},\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"12D\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 90.00,
+          "width": 245.00,
+          "x": 520.00,
+          "y": 10.00,
+          "z": 2000.00
+        },
+        {
+          "config": "{\"name\":\"bd4b60408a7e4433b6bd\",\"layouts\":[{\"id\":0,\"position\":{\"x\":10,\"y\":380,\"z\":8000,\"width\":1260,\"height\":330,\"tabOrder\":8000}}],\"singleVisual\":{\"visualType\":\"tableEx\",\"projections\":{\"Values\":[{\"queryRef\":\"OIR.Project Name\"},{\"queryRef\":\"OIR.SR_ID_2\"},{\"queryRef\":\"OIR.PM_NAME\"},{\"queryRef\":\"OIR.SERVICE_LINE\"},{\"queryRef\":\"OIR.Demand Age\"},{\"queryRef\":\"OIR.CURRENT_STATUS\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"OIR\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"Project Name\"},\"Name\":\"OIR.Project Name\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"SR_ID_2\"},\"Name\":\"OIR.SR_ID_2\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"PM_NAME\"},\"Name\":\"OIR.PM_NAME\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"SERVICE_LINE\"},\"Name\":\"OIR.SERVICE_LINE\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"Demand Age\"},\"Name\":\"OIR.Demand Age\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"CURRENT_STATUS\"},\"Name\":\"OIR.CURRENT_STATUS\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"Demand Age\"}}}]},\"drillFilterOtherVisuals\":true,\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Open roles to chase (latest OIR, oldest first)'\"}}}}}]}}}",
+          "filters": "[{\"name\":\"latestOpen\",\"expression\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"OIR\"}},\"Property\":\"Open Roles (Latest)\"}},\"filter\":{\"Version\":2,\"From\":[{\"Name\":\"o\",\"Entity\":\"OIR\",\"Type\":0}],\"Where\":[{\"Condition\":{\"Comparison\":{\"ComparisonKind\":1,\"Left\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"o\"}},\"Property\":\"Open Roles (Latest)\"}},\"Right\":{\"Literal\":{\"Value\":\"0L\"}}}}}]},\"type\":\"Advanced\",\"howCreated\":1}]",
+          "height": 330.00,
+          "width": 1260.00,
+          "x": 10.00,
+          "y": 380.00,
+          "z": 8000.00
+        },
+        {
+          "config": "{\"name\":\"cc97e8700891428b98c4\",\"layouts\":[{\"id\":0,\"position\":{\"x\":775,\"y\":10,\"z\":3000,\"width\":245,\"height\":90,\"tabOrder\":3000}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"RU-RD_combined.RD (Latest)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"RU-RD_combined\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"RD (Latest)\"},\"Name\":\"RU-RD_combined.RD (Latest)\"}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"labels\":[{\"properties\":{\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"20D\"}}},\"color\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":1,\"Percent\":0}}}}}}}],\"categoryLabels\":[{\"properties\":{\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"10D\"}}},\"color\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":2,\"Percent\":-0.5}}}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Ramp-down (latest day)'\"}}},\"fontColor\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":2,\"Percent\":-0.5}}}}},\"heading\":{\"expr\":{\"Literal\":{\"Value\":\"'Heading2'\"}}},\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"12D\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 90.00,
+          "width": 245.00,
+          "x": 775.00,
+          "y": 10.00,
+          "z": 3000.00
+        },
+        {
+          "config": "{\"name\":\"e8fe3cbbacb642b4ab78\",\"layouts\":[{\"id\":0,\"position\":{\"x\":1030,\"y\":10,\"z\":4000,\"width\":240,\"height\":90,\"tabOrder\":4000}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"OIR.Open Roles vs Ramp-down (Latest)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"OIR\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"Open Roles vs Ramp-down (Latest)\"},\"Name\":\"OIR.Open Roles vs Ramp-down (Latest)\"}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"labels\":[{\"properties\":{\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"20D\"}}},\"color\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":1,\"Percent\":0}}}}}}}],\"categoryLabels\":[{\"properties\":{\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"10D\"}}},\"color\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":2,\"Percent\":-0.5}}}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Open roles minus ramp-down'\"}}},\"fontColor\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":2,\"Percent\":-0.5}}}}},\"heading\":{\"expr\":{\"Literal\":{\"Value\":\"'Heading2'\"}}},\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"12D\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 90.00,
+          "width": 240.00,
+          "x": 1030.00,
+          "y": 10.00,
+          "z": 4000.00
+        }
+      ],
+      "width": 1280.00
+    },
+    {
+      "config": "{}",
+      "displayName": "Forecast",
+      "displayOption": 1,
+      "filters": "[]",
+      "height": 720.00,
+      "name": "ReportSection3",
+      "ordinal": 3,
+      "visualContainers": [
+        {
+          "config": "{\"name\":\"00444ee158594fe0b7a6\",\"layouts\":[{\"id\":0,\"position\":{\"x\":640,\"y\":429.99999999999994,\"z\":5000,\"width\":611.8181818181818,\"height\":280,\"tabOrder\":5000}}],\"singleVisual\":{\"visualType\":\"lineClusteredColumnComboChart\",\"projections\":{\"Category\":[{\"queryRef\":\"Forecast.Owner\",\"active\":true}],\"Y\":[{\"queryRef\":\"Forecast.Forecast Revenue\"}],\"Y2\":[{\"queryRef\":\"Forecast.HC on Forecast SOWs (Latest)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"Forecast\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"Owner\"},\"Name\":\"Forecast.Owner\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"Forecast Revenue\"},\"Name\":\"Forecast.Forecast Revenue\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"HC on Forecast SOWs (Latest)\"},\"Name\":\"Forecast.HC on Forecast SOWs (Latest)\"}]},\"drillFilterOtherVisuals\":true,\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Forecast revenue (bars) and headcount on owner's SOWs (line)'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 280.00,
+          "width": 611.82,
+          "x": 640.00,
+          "y": 430.00,
+          "z": 5000.00
+        },
+        {
+          "config": "{\"name\":\"1918482ad38548b7bf06\",\"layouts\":[{\"id\":0,\"position\":{\"x\":10,\"y\":119.99999999999999,\"z\":3000,\"width\":630,\"height\":280,\"tabOrder\":3000}}],\"singleVisual\":{\"visualType\":\"columnChart\",\"projections\":{\"Category\":[{\"queryRef\":\"Dim_Month.Label\",\"active\":true}],\"Y\":[{\"queryRef\":\"Forecast.Forecast Confirmed\"},{\"queryRef\":\"Forecast.Forecast At Risk\"},{\"queryRef\":\"Forecast.Forecast Upside\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"Dim_Month\",\"Type\":0},{\"Name\":\"t1\",\"Entity\":\"Forecast\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"Label\"},\"Name\":\"Dim_Month.Label\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t1\"}},\"Property\":\"Forecast Confirmed\"},\"Name\":\"Forecast.Forecast Confirmed\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t1\"}},\"Property\":\"Forecast At Risk\"},\"Name\":\"Forecast.Forecast At Risk\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t1\"}},\"Property\":\"Forecast Upside\"},\"Name\":\"Forecast.Forecast Upside\"}]},\"drillFilterOtherVisuals\":true,\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Forecast revenue by month and confidence'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 280.00,
+          "width": 630.00,
+          "x": 10.00,
+          "y": 120.00,
+          "z": 3000.00
+        },
+        {
+          "config": "{\"name\":\"239754a5dd9b40fe8626\",\"layouts\":[{\"id\":0,\"position\":{\"x\":10,\"y\":399.99999999999994,\"z\":6000,\"width\":625.4545454545454,\"height\":310,\"tabOrder\":6000}}],\"singleVisual\":{\"visualType\":\"pivotTable\",\"projections\":{\"Rows\":[{\"queryRef\":\"Dim_SOW.SOW\",\"active\":true}],\"Values\":[{\"queryRef\":\"Forecast.Forecast Revenue\"},{\"queryRef\":\"DATA_combined.Total HC (Latest Overall)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"Dim_SOW\",\"Type\":0},{\"Name\":\"t1\",\"Entity\":\"Forecast\",\"Type\":0},{\"Name\":\"t2\",\"Entity\":\"DATA_combined\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"SOW\"},\"Name\":\"Dim_SOW.SOW\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t1\"}},\"Property\":\"Forecast Revenue\"},\"Name\":\"Forecast.Forecast Revenue\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t2\"}},\"Property\":\"Total HC (Latest Overall)\"},\"Name\":\"DATA_combined.Total HC (Latest Overall)\"}]},\"drillFilterOtherVisuals\":true,\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Revenue forecast vs headcount by SOW'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 310.00,
+          "width": 625.45,
+          "x": 10.00,
+          "y": 400.00,
+          "z": 6000.00
+        },
+        {
+          "config": "{\"name\":\"4a04bbd929164ccc8add\",\"layouts\":[{\"id\":0,\"position\":{\"x\":430,\"y\":10,\"z\":1000,\"width\":410,\"height\":90,\"tabOrder\":1000}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Forecast.Forecast At Risk\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"Forecast\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"Forecast At Risk\"},\"Name\":\"Forecast.Forecast At Risk\"}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"categoryLabels\":[{\"properties\":{\"color\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":1,\"Percent\":0}}}}},\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"10D\"}}}}}],\"labels\":[{\"properties\":{\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"20D\"}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'At-risk revenue (USD)'\"}}},\"fontColor\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":2,\"Percent\":-0.5}}}}}}}]}}}",
+          "filters": "[]",
+          "height": 90.00,
+          "width": 410.00,
+          "x": 430.00,
+          "y": 10.00,
+          "z": 1000.00
+        },
+        {
+          "config": "{\"name\":\"70e448eacc56417d8f86\",\"layouts\":[{\"id\":0,\"position\":{\"x\":10,\"y\":10,\"z\":0,\"width\":410,\"height\":90,\"tabOrder\":0}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Forecast.Forecast Confirmed\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"Forecast\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"Forecast Confirmed\"},\"Name\":\"Forecast.Forecast Confirmed\"}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"categoryLabels\":[{\"properties\":{\"color\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":1,\"Percent\":0}}}}},\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"10D\"}}}}}],\"labels\":[{\"properties\":{\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"20D\"}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Confirmed revenue (USD)'\"}}},\"fontColor\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":2,\"Percent\":-0.5}}}}}}}]}}}",
+          "filters": "[]",
+          "height": 90.00,
+          "width": 410.00,
+          "x": 10.00,
+          "y": 10.00,
+          "z": 0.00
+        },
+        {
+          "config": "{\"name\":\"81f34610f83844ffb414\",\"layouts\":[{\"id\":0,\"position\":{\"x\":850,\"y\":10,\"z\":2000,\"width\":420,\"height\":90,\"tabOrder\":2000}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Forecast.Forecast Upside\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"Forecast\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"Forecast Upside\"},\"Name\":\"Forecast.Forecast Upside\"}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"categoryLabels\":[{\"properties\":{\"color\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":1,\"Percent\":0}}}}},\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"10D\"}}}}}],\"labels\":[{\"properties\":{\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"20D\"}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Upside revenue (USD)'\"}}},\"fontColor\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":2,\"Percent\":-0.5}}}}}}}]}}}",
+          "filters": "[]",
+          "height": 90.00,
+          "width": 420.00,
+          "x": 850.00,
+          "y": 10.00,
+          "z": 2000.00
+        },
+        {
+          "config": "{\"name\":\"d0da311a629e499eb534\",\"layouts\":[{\"id\":0,\"position\":{\"x\":640,\"y\":119.99999999999999,\"z\":4000,\"width\":611.8181818181818,\"height\":280,\"tabOrder\":4000}}],\"singleVisual\":{\"visualType\":\"clusteredBarChart\",\"projections\":{\"Category\":[{\"queryRef\":\"Forecast.Portfolio\",\"active\":true}],\"Y\":[{\"queryRef\":\"Forecast.Forecast Revenue\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"Forecast\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"Portfolio\"},\"Name\":\"Forecast.Portfolio\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"Forecast Revenue\"},\"Name\":\"Forecast.Forecast Revenue\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"Forecast Revenue\"}}}]},\"drillFilterOtherVisuals\":true,\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Forecast revenue by portfolio'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 280.00,
+          "width": 611.82,
+          "x": 640.00,
+          "y": 120.00,
+          "z": 4000.00
+        }
+      ],
+      "width": 1280.00
+    },
+    {
+      "config": "{}",
+      "displayName": "Leadership",
+      "displayOption": 1,
+      "filters": "[]",
+      "height": 720.00,
+      "name": "ReportSection4",
+      "ordinal": 1,
+      "visualContainers": [
+        {
+          "config": "{\"name\":\"003af4942f424effac89\",\"layouts\":[{\"id\":0,\"position\":{\"x\":780,\"y\":110,\"z\":6000,\"width\":490,\"height\":600,\"tabOrder\":6000}}],\"singleVisual\":{\"visualType\":\"pivotTable\",\"projections\":{\"Rows\":[{\"queryRef\":\"OrgMap.CIO\",\"active\":true},{\"queryRef\":\"OrgMap.VP\"},{\"queryRef\":\"OrgMap.AVP\"}],\"Values\":[{\"queryRef\":\"DATA_combined.Total HC (Latest Overall)\"},{\"queryRef\":\"DATA_combined.Billable HC (Latest Overall)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"OrgMap\",\"Type\":0},{\"Name\":\"t1\",\"Entity\":\"DATA_combined\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"CIO\"},\"Name\":\"OrgMap.CIO\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"VP\"},\"Name\":\"OrgMap.VP\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"AVP\"},\"Name\":\"OrgMap.AVP\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t1\"}},\"Property\":\"Total HC (Latest Overall)\"},\"Name\":\"DATA_combined.Total HC (Latest Overall)\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t1\"}},\"Property\":\"Billable HC (Latest Overall)\"},\"Name\":\"DATA_combined.Billable HC (Latest Overall)\"}]},\"drillFilterOtherVisuals\":true,\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Headcount by CIO / VP / AVP'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 600.00,
+          "width": 490.00,
+          "x": 780.00,
+          "y": 110.00,
+          "z": 6000.00
+        },
+        {
+          "config": "{\"name\":\"5bea4287fdcd4171a2d9\",\"layouts\":[{\"id\":0,\"position\":{\"x\":955,\"y\":10,\"z\":3000,\"width\":305,\"height\":90,\"tabOrder\":3000}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"DATA_combined.Offshore HC (Latest Overall)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"DATA_combined\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"Offshore HC (Latest Overall)\"},\"Name\":\"DATA_combined.Offshore HC (Latest Overall)\"}]},\"drillFilterOtherVisuals\":true,\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Offshore HC (latest)'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 90.00,
+          "width": 305.00,
+          "x": 955.00,
+          "y": 10.00,
+          "z": 3000.00
+        },
+        {
+          "config": "{\"name\":\"5c07588395c44249a385\",\"layouts\":[{\"id\":0,\"position\":{\"x\":325,\"y\":10,\"z\":1000,\"width\":305,\"height\":90,\"tabOrder\":1000}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"DATA_combined.Billable HC (Latest Overall)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"DATA_combined\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"Billable HC (Latest Overall)\"},\"Name\":\"DATA_combined.Billable HC (Latest Overall)\"}]},\"drillFilterOtherVisuals\":true,\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Billable HC (latest)'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 90.00,
+          "width": 305.00,
+          "x": 325.00,
+          "y": 10.00,
+          "z": 1000.00
+        },
+        {
+          "config": "{\"name\":\"a3ea2637b86744b39bb2\",\"layouts\":[{\"id\":0,\"position\":{\"x\":10,\"y\":10,\"z\":0,\"width\":305,\"height\":90,\"tabOrder\":0}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"DATA_combined.Total HC (Latest Overall)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"DATA_combined\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"Total HC (Latest Overall)\"},\"Name\":\"DATA_combined.Total HC (Latest Overall)\"}]},\"drillFilterOtherVisuals\":true,\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Total HC (latest)'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 90.00,
+          "width": 305.00,
+          "x": 10.00,
+          "y": 10.00,
+          "z": 0.00
+        },
+        {
+          "config": "{\"name\":\"c6fbe9911460499d8f3f\",\"layouts\":[{\"id\":0,\"position\":{\"x\":640,\"y\":10,\"z\":2000,\"width\":305,\"height\":90,\"tabOrder\":2000}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"DATA_combined.Onsite HC (Latest Overall)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"DATA_combined\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"Onsite HC (Latest Overall)\"},\"Name\":\"DATA_combined.Onsite HC (Latest Overall)\"}]},\"drillFilterOtherVisuals\":true,\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Onsite HC (latest)'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 90.00,
+          "width": 305.00,
+          "x": 640.00,
+          "y": 10.00,
+          "z": 2000.00
+        },
+        {
+          "config": "{\"name\":\"d6244ba4489741d0887b\",\"layouts\":[{\"id\":0,\"position\":{\"x\":280,\"y\":110,\"z\":5000,\"width\":490,\"height\":600,\"tabOrder\":5000}}],\"singleVisual\":{\"visualType\":\"clusteredBarChart\",\"projections\":{\"Category\":[{\"queryRef\":\"OrgMap.CIO\",\"active\":true}],\"Y\":[{\"queryRef\":\"DATA_combined.Total HC (Latest Overall)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"OrgMap\",\"Type\":0},{\"Name\":\"t1\",\"Entity\":\"DATA_combined\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"CIO\"},\"Name\":\"OrgMap.CIO\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t1\"}},\"Property\":\"Total HC (Latest Overall)\"},\"Name\":\"DATA_combined.Total HC (Latest Overall)\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t1\"}},\"Property\":\"Total HC (Latest Overall)\"}}}]},\"drillFilterOtherVisuals\":true,\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Headcount by CIO'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 600.00,
+          "width": 490.00,
+          "x": 280.00,
+          "y": 110.00,
+          "z": 5000.00
+        },
+        {
+          "config": "{\"name\":\"e04995f6a2e14bc88ffa\",\"layouts\":[{\"id\":0,\"position\":{\"x\":10,\"y\":110,\"z\":4000,\"width\":260,\"height\":600,\"tabOrder\":4000}}],\"singleVisual\":{\"visualType\":\"slicer\",\"projections\":{\"Values\":[{\"queryRef\":\"OrgMap.CIO\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"OrgMap\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"CIO\"},\"Name\":\"OrgMap.CIO\"}]},\"drillFilterOtherVisuals\":true,\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'CIO'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 600.00,
+          "width": 260.00,
+          "x": 10.00,
+          "y": 110.00,
+          "z": 4000.00
+        }
+      ],
+      "width": 1280.00
+    }
+  ]
+}

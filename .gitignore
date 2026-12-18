@@ -1,0 +1,30 @@
+# Source and feed data: staff names, emails, revenue. Never commit.
+ref_docs/
+model_feed/
+build/
+*.xlsx
+*.xls
+*.xlsm
+*.csv
+*.pbix
+*.zip
+
+# Delta loader working files (change on every run) and local-only dependencies
+delta_loader/state/
+delta_loader/logs/
+delta_loader/reports/
+delta_loader/backups/
+delta_loader/vendor/
+
+# Power BI project caches, local settings and baseline snapshots
+semantic_model/baselines/
+**/.pbi/
+**/cache.abf
+**/localSettings.json
+
+# Python, Office and editor leftovers
+__pycache__/
+*.pyc
+*.tmp
+*.log
+~$*

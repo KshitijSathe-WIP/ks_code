@@ -1,0 +1,21 @@
+table Dim_Project
+	lineageTag: 6a7b45fb-d1df-4f82-9a6d-a31bd1272810
+
+	column ProjectCode
+		dataType: string
+		lineageTag: 0d80f620-c2a2-4d2d-845a-a4bd57f08f3c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [ProjectCode]
+
+	partition Dim_Project = calculated
+		mode: import
+		source =
+				DISTINCT (
+				    UNION (
+				        SELECTCOLUMNS ( DATA_combined, "ProjectCode", DATA_combined[PROJECT_CODE] ),
+				        SELECTCOLUMNS ( 'RU-RD_combined', "ProjectCode", 'RU-RD_combined'[PROJECT_CODE] ),
+				        SELECTCOLUMNS ( OIR, "ProjectCode", OIR[ProjectCode] )
+				    )
+				)
+

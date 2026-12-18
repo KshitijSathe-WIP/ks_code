@@ -1,0 +1,20 @@
+table Dim_SOW
+	lineageTag: a7267ada-0dcd-4359-9656-a031477414dd
+
+	column SOW
+		dataType: string
+		lineageTag: 741df1ac-d3ff-4603-b49a-33430d7c03bf
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [SOW]
+
+	partition Dim_SOW = calculated
+		mode: import
+		source =
+				DISTINCT (
+				    UNION (
+				        SELECTCOLUMNS ( DATA_combined, "SOW", DATA_combined[SOW_NO] ),
+				        SELECTCOLUMNS ( Forecast, "SOW", Forecast[SOW] )
+				    )
+				)
+

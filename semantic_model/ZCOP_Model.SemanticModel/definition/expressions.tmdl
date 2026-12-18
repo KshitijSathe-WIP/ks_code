@@ -1,0 +1,8 @@
+expression FeedFolder = "C:\Data_KS\OneDrive - Wipro\Project Data\mis-reporting\model_feed" meta [IsParameterQuery = true, IsParameterQueryRequired = true, Type = "Text"]
+	lineageTag: 6c1f6b0e-2f0a-4f5e-9d51-0a1b2c3d4e01
+
+expression FeedSite = "https://wipro365.sharepoint.com/sites/TDBank-Ops" meta [IsParameterQuery = true, IsParameterQueryRequired = true, Type = "Text"]
+	lineageTag: 6c1f6b0e-2f0a-4f5e-9d51-0a1b2c3d4e02
+
+	annotation PBI_ResultType = Text
+

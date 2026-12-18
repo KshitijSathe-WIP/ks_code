@@ -1,0 +1,95 @@
+relationship DateDim_DATA
+	fromColumn: DATA_combined.LOAD_DATE
+	toColumn: DateDim.Date
+
+relationship DateDim_Movement
+	fromColumn: RU-RD_combined.LoadDate
+	toColumn: DateDim.Date
+
+relationship DateDim_OIR
+	fromColumn: OIR.LoadDate
+	toColumn: DateDim.Date
+
+relationship Project_DATA
+	fromColumn: DATA_combined.PROJECT_CODE
+	toColumn: Dim_Project.ProjectCode
+
+relationship Project_Movement
+	fromColumn: RU-RD_combined.PROJECT_CODE
+	toColumn: Dim_Project.ProjectCode
+
+relationship Project_OIR
+	fromColumn: OIR.ProjectCode
+	toColumn: Dim_Project.ProjectCode
+
+relationship SOW_DATA
+	fromColumn: DATA_combined.SOW_NO
+	toColumn: Dim_SOW.SOW
+
+relationship SOW_Forecast
+	fromColumn: Forecast.SOW
+	toColumn: Dim_SOW.SOW
+
+relationship Month_Forecast
+	fromColumn: Forecast.MonthStart
+	toColumn: Dim_Month.Month
+
+relationship 71c60912-931c-4aa5-b44c-13df71f8399c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: OIR.'Load Date'
+	toColumn: LocalDateTable_dd89a475-1e50-4c89-afa9-f0a7bfa5aab1.Date
+
+relationship ae552465-6b6b-45f7-ae4c-17a9fdd6f7bf
+	joinOnDateBehavior: datePartOnly
+	fromColumn: OIR.INDENT_CREATED_ON
+	toColumn: LocalDateTable_511451ae-10f6-4be5-a356-edf7987e35ab.Date
+
+relationship 923ff3c5-ca30-49f1-9330-2fb71d51014c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: OIR.DEM_ST_DATE
+	toColumn: LocalDateTable_69426c15-2ade-4777-8b11-52c4aa359d3d.Date
+
+relationship 46c9b27b-ca00-4bee-9bdf-71ffdd8c57ba
+	joinOnDateBehavior: datePartOnly
+	fromColumn: OIR.DEM_END_DATE
+	toColumn: LocalDateTable_ab9a580f-e8f2-49a3-8ee9-96a57b9bc768.Date
+
+relationship 3ec94286-ba9b-455a-924e-fee3544f61ab
+	joinOnDateBehavior: datePartOnly
+	fromColumn: OIR.CURRENT_STATUS_CHANGE_DATE
+	toColumn: LocalDateTable_400d4fc5-5d23-4676-af2c-5841586fb647.Date
+
+relationship 7cfd47c3-523b-4f6a-a4cf-a130fc13eba7
+	joinOnDateBehavior: datePartOnly
+	fromColumn: OIR.'Base EFD'
+	toColumn: LocalDateTable_d5e75cb0-9f5a-465e-b98e-e9aad1ae1f64.Date
+
+relationship d7e1b542-48f7-4399-a7c1-34fc9b4e8e3e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: OIR.'Current EFD'
+	toColumn: LocalDateTable_45ba7f0d-8b97-4155-a928-35bf7377ed6e.Date
+
+relationship eb1fb271-5e89-4bad-a404-ba6635145de9
+	joinOnDateBehavior: datePartOnly
+	fromColumn: OIR.Recruit_TDOJ
+	toColumn: LocalDateTable_123cef08-fbe6-4333-8ea0-6255d5669f9a.Date
+
+relationship 23bf2807-6097-4249-a3f4-e9bdf6b06307
+	joinOnDateBehavior: datePartOnly
+	fromColumn: OIR.Contract_TDOJ
+	toColumn: LocalDateTable_ae0a2c83-1d4a-43d7-b5d0-ada083149c42.Date
+
+relationship fc696270-ecb0-4d8e-96cd-4ee8f3e77130
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DateDim.Date
+	toColumn: LocalDateTable_391cac90-0e1b-4f57-90b7-728cc1a15c0f.Date
+
+relationship 75232e79-0343-41b0-bf9f-7c03ea34567d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Dim_Month.Month
+	toColumn: LocalDateTable_45a053b8-29b7-4006-9e41-555e0f832805.Date
+
+relationship OrgMap_DATA
+	fromColumn: DATA_combined.EMP_CODE
+	toColumn: OrgMap.EmpID
+

@@ -1,0 +1,175 @@
+{
+  "input_dirs": [
+    "../ref_docs"
+  ],
+  "forecast_dir": "../ref_docs/Forecast Data",
+  "output_dir": "C:\\Data_KS\\Wipro\\TD Bank - Ops - PI_Feed",
+  "state_dir": "state",
+  "log_dir": "logs",
+  "report_dir": "reports",
+  "sources": {
+    "staffing": {
+      "enabled": true,
+      "patterns": [
+        "TD BANK ZCOP*.xlsx",
+        "DATA_combined*.csv",
+        "C:\\Data_KS\\OneDrive - Wipro\\Project Data\\AI cases\\ZCop PowerBI\\DATA_combined.csv"
+      ],
+      "date_column": "LOAD_DATE",
+      "key": [
+        "EMP_CODE",
+        "PROJECT_CODE"
+      ],
+      "drop_prefix": "_",
+      "expected_schema": "schema_staffing.txt",
+      "keep_columns": [
+        "LOAD_DATE",
+        "EMP_CODE",
+        "PROJECT_CODE",
+        "NET_BILLED",
+        "ONS_OFF_FLAG",
+        "CAREER_BAND",
+        "CIO",
+        "LOB",
+        "HOME_COUNTRY",
+        "PM_NAME",
+        "TM_NAME",
+        "SERVICE_LINE",
+        "SLDU",
+        "SOW_NO",
+        "OPPORTUNITY_ID"
+      ],
+      "sheet": "DATA",
+      "header_row": 1,
+      "xlsx_schema_check": false,
+      "column_types": {
+        "NET_BILLED": "number"
+      },
+      "allowed_values": {
+        "ONS_OFF_FLAG": [
+          "OFFSHORE",
+          "ODR",
+          "Onsite-LT"
+        ]
+      },
+      "file_date_rule": "single",
+      "row_swing": {
+        "warn": 0.1,
+        "block": 0.5
+      },
+      "min_load_date": "2026-01-01"
+    },
+    "movement": {
+      "enabled": true,
+      "patterns": [
+        "TD BANK ZCOP*.xlsx",
+        "RU-RD_combined*.csv",
+        "C:\\Data_KS\\OneDrive - Wipro\\Project Data\\AI cases\\ZCop PowerBI\\RU-RD_combined.csv"
+      ],
+      "date_column": "LOAD_DATE",
+      "key": [
+        "EMP_CODE",
+        "PROJECT_CODE",
+        "RU/RD"
+      ],
+      "drop_prefix": "_",
+      "expected_schema": "schema_movement.txt",
+      "sheet": "RU-RD",
+      "header_row": 2,
+      "column_types": {
+        "NET_BILLED": "number",
+        "Count": "number"
+      },
+      "allowed_values": {
+        "ONS_OFF_FLAG": [
+          "OFFSHORE",
+          "ODR",
+          "Onsite-LT"
+        ]
+      },
+      "file_date_rule": "max",
+      "min_load_date": "2026-01-01"
+    },
+    "oir": {
+      "enabled": true,
+      "patterns": [
+        "TD Bank OIR*.xlsx"
+      ],
+      "max_text_length": 500
+    },
+    "forecast": {
+      "enabled": true,
+      "patterns": [
+        "Q*Projection*.xlsx"
+      ]
+    },
+    "opportunity": {
+      "enabled": false,
+      "patterns": [
+        "OptyList*.xlsx"
+      ],
+      "header_row": 1,
+      "key_column": "ID",
+      "max_text_length": 300,
+      "id_map": {
+        "source_column": "ID",
+        "map_file": "opportunity_id_map.csv",
+        "target": "ExternalOpportunityID",
+        "status": "ExternalIDStatus"
+      },
+      "columns": {
+        "ID": "SourceItemID",
+        "Opportunity": "OpportunityName",
+        "LOB": "LOBName",
+        "SubLOB": "SubLOB",
+        "Source": "OpportunityStage",
+        "Category": "OpportunityCategory",
+        "Probability": "Probability",
+        "ExpectedClosureDate": "ExpectedClosureDate",
+        "ClosureQuarter": "ClosureQuarter",
+        "Tentative Start Date": "TentativeStartDate",
+        "End Date": "TentativeEndDate",
+        "Onsite Roles": "OnsiteRoles",
+        "Offshore Roles": "OffshoreRoles",
+        "Total Roles HC": "ForecastHC",
+        "Demand in System": "DemandInSystem",
+        "Demand type (Old Demand, Net New Demand)": "DemandType",
+        "Account Executive": "AccountExecutive",
+        "Service Line": "ServiceLine",
+        "SL_BDM_Partner": "ServiceLineOwner",
+        "Engagement Manager": "EngagementManager",
+        "Delivery Manager": "DeliveryManager",
+        "Approval status": "ApprovalStatus",
+        "Considered for delivery projections": "ConsideredForDelivery",
+        "Contract value": "ContractValue",
+        "Probable Revenue": "ProbableRevenue",
+        "NextAction": "NextAction",
+        "NextActionDue": "NextActionDate",
+        "LastUpdateText": "LastUpdateText",
+        "Currency": "Currency",
+        "Duration (Months)": "DurationMonths"
+      }
+    },
+    "org": {
+      "enabled": true,
+      "patterns": [
+        "CIO VP AVP Mapping*.xlsx"
+      ],
+      "sheet": "Master Data",
+      "header_row": 1,
+      "key_column": "EMP ID",
+      "columns": {
+        "EMP ID": "EmpID",
+        "TM": "TM",
+        "PM": "PM",
+        "Project Name": "ProjectName",
+        "CIO": "CIO",
+        "VP": "VP",
+        "AVP": "AVP",
+        "TD Manager": "TDManager",
+        "LOB": "LOB",
+        "SLDU": "SLDU"
+      }
+    }
+  }
+}

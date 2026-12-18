@@ -1,0 +1,138 @@
+table Forecast
+	lineageTag: e272bf6f-206a-4b0c-8693-43aaed2b92dd
+
+	measure 'Forecast Revenue' = SUM ( Forecast[RevenueUSD] )
+		formatString: #,0
+		displayFolder: Forecast
+		lineageTag: 8c330457-a586-4d9f-8ecb-4b12f2395110
+
+	measure 'Forecast Confirmed' = CALCULATE ( [Forecast Revenue], Forecast[RevenueType] = "Confirmed" )
+		formatString: #,0
+		displayFolder: Forecast
+		lineageTag: 4c045b51-a76a-4fc2-a5c5-53a9e2ba4f5e
+
+	measure 'Forecast At Risk' = CALCULATE ( [Forecast Revenue], Forecast[RevenueType] = "AtRisk" )
+		formatString: #,0
+		displayFolder: Forecast
+		lineageTag: 2d9e3fd1-57e7-4554-a5fd-ec534f88cea2
+
+	measure 'Forecast Upside' = CALCULATE ( [Forecast Revenue], Forecast[RevenueType] = "Upside" )
+		formatString: #,0
+		displayFolder: Forecast
+		lineageTag: df7a8e5c-c555-4583-a2be-3f69b49a5b38
+
+	measure 'HC on Forecast SOWs (Latest)' =
+			CALCULATE (
+			    [Total HC (Latest Overall)],
+			    TREATAS (
+			        FILTER ( VALUES ( Forecast[SOW] ), Forecast[SOW] <> "" ),
+			        DATA_combined[SOW_NO]
+			    )
+			)
+		formatString: #,0
+		displayFolder: Forecast
+		lineageTag: 3d0b6a52-7a7e-4c53-9c7e-5b1f0a9d2e11
+
+	column Portfolio
+		dataType: string
+		lineageTag: 795686b0-2061-41bf-ac63-6b57ac7c97da
+		summarizeBy: none
+		sourceColumn: Portfolio
+
+	column Owner
+		dataType: string
+		lineageTag: 47689610-55ae-43d9-bf02-ce3579151fe7
+		summarizeBy: none
+		sourceColumn: Owner
+
+	column Quarter
+		dataType: string
+		lineageTag: 0b26d095-cdbe-4dda-b489-83dd9d3c9bcb
+		summarizeBy: none
+		sourceColumn: Quarter
+
+	column SOW
+		dataType: string
+		lineageTag: d9711444-adfd-45ad-899e-18eb889fcb52
+		summarizeBy: none
+		sourceColumn: SOW
+
+	column ProjectName
+		dataType: string
+		lineageTag: fda610ff-6029-485b-9618-01e56ca3a80e
+		summarizeBy: none
+		sourceColumn: ProjectName
+
+	column Type
+		dataType: string
+		lineageTag: a0b44ead-f9d4-4ee5-b9c6-b8f1dc46e5a4
+		summarizeBy: none
+		sourceColumn: Type
+
+	column SourceCategory
+		dataType: string
+		lineageTag: c66c1583-2905-4c02-8c1a-05d31d3ffb64
+		summarizeBy: none
+		sourceColumn: SourceCategory
+
+	column DM
+		dataType: string
+		lineageTag: 4e309983-6f8c-48ff-a174-57ee380e957f
+		summarizeBy: none
+		sourceColumn: DM
+
+	column RevenueType
+		dataType: string
+		lineageTag: df3efb28-24c0-4ef1-854e-c971f52a32ab
+		summarizeBy: none
+		sourceColumn: RevenueType
+
+	column MonthStart
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 55c9c123-e568-4623-83a8-a201fbdf6366
+		summarizeBy: none
+		sourceColumn: MonthStart
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column MonthIndex
+		dataType: double
+		lineageTag: 7fd7458c-123c-4650-b196-d1f79a8740cf
+		summarizeBy: sum
+		sourceColumn: MonthIndex
+
+	column RevenueUSD
+		dataType: double
+		lineageTag: 32383d53-6db7-4454-9be2-41a66b8a44d0
+		summarizeBy: sum
+		sourceColumn: RevenueUSD
+
+	column SourceFile
+		dataType: string
+		lineageTag: 91920014-3af6-43a8-9e74-7955f3ce04fe
+		summarizeBy: none
+		sourceColumn: SourceFile
+
+	column FileVersion
+		dataType: string
+		lineageTag: 5ecc593d-e479-4344-a4e1-e51390ae2cc2
+		summarizeBy: none
+		sourceColumn: FileVersion
+
+	column FileModified
+		dataType: string
+		lineageTag: 63ef68d8-00a5-43cb-8827-00c28618b0dc
+		summarizeBy: none
+		sourceColumn: FileModified
+
+	partition Forecast = m
+		mode: import
+		source =
+				let
+				    Raw   = Csv.Document(Table.SelectRows(SharePoint.Files(FeedSite, [ApiVersion = 15]), each Text.Contains([Folder Path], "/PI_Feed/forecast/") and [Name] = "forecast_current.csv"){0}[Content], [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Hdr   = Table.PromoteHeaders(Raw, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Hdr, {{"Portfolio", type text}, {"Owner", type text}, {"Quarter", type text}, {"SOW", type text}, {"ProjectName", type text}, {"Type", type text}, {"SourceCategory", type text}, {"DM", type text}, {"RevenueType", type text}, {"MonthStart", type date}, {"MonthIndex", type number}, {"RevenueUSD", type number}, {"SourceFile", type text}, {"FileVersion", type text}, {"FileModified", type text}}, "en-US")
+				in
+				    Typed
+

@@ -1,0 +1,483 @@
+table OIR
+	lineageTag: e5ad6e04-ad6c-43ee-8872-1e272f7dec98
+
+	measure 'Open Roles' = CALCULATE ( COUNTROWS ( OIR ), OIR[IsActiveDemand] = TRUE () )
+		formatString: #,0
+		displayFolder: OIR
+		lineageTag: 85ca762e-cee1-41da-b01a-31bb329c079b
+
+	measure 'Open Positions' = CALCULATE ( SUM ( OIR[OPEN POS] ), OIR[IsActiveDemand] = TRUE () )
+		formatString: #,0
+		displayFolder: OIR
+		lineageTag: 4083d3ed-c2a3-4d95-9d3d-82f0c50a1ccf
+
+	measure 'Deleted Roles' = CALCULATE ( COUNTROWS ( OIR ), OIR[IsActiveDemand] = FALSE () )
+		formatString: #,0
+		displayFolder: OIR
+		lineageTag: 4a81d4b6-8d84-4de3-b27e-3abfdfa55e9b
+
+	measure 'Aged Roles (>30 days)' = CALCULATE ( [Open Roles], OIR[Demand Age] > 30 )
+		formatString: #,0
+		displayFolder: OIR
+		lineageTag: 6657781e-7184-41a1-aca3-09e83563062b
+
+	measure 'Latest OIR Date' = CALCULATE ( MAX ( OIR[LoadDate] ), REMOVEFILTERS ( DateDim ) )
+		formatString: dd-MMM-yyyy
+		displayFolder: OIR
+		lineageTag: 5b13316e-5b9f-41e6-a2c8-ab59a1dc50b8
+
+	measure 'Open Roles (Latest)' =
+			VAR d = [Latest OIR Date]
+			RETURN
+			CALCULATE ( [Open Roles], REMOVEFILTERS ( DateDim ), OIR[LoadDate] = d )
+		formatString: #,0
+		displayFolder: OIR
+		lineageTag: 46430168-d1f2-48dc-aa39-e99c606516fd
+
+	measure 'Open Roles vs Ramp-down (Latest)' = [Open Roles (Latest)] - [RD (Latest)]
+		formatString: #,0.00
+		displayFolder: OIR
+		lineageTag: 2f1cf362-24db-4484-8ec7-354978d57b20
+
+	column LoadDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a3fd5a7a-c63b-475a-860b-13e282d5f353
+		summarizeBy: none
+		sourceColumn: LoadDate
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DemandID
+		dataType: string
+		lineageTag: fa935912-4a45-4277-a792-fd980e0bc439
+		summarizeBy: none
+		sourceColumn: DemandID
+
+	column DemandKey
+		dataType: string
+		lineageTag: 30b074e5-ffc2-48ef-ae60-faa18729ab62
+		summarizeBy: none
+		sourceColumn: DemandKey
+
+	column ProjectCode
+		dataType: string
+		lineageTag: 1213a61c-349c-4e8e-87f4-fa91545f3a56
+		summarizeBy: none
+		sourceColumn: ProjectCode
+
+	column OppID
+		dataType: string
+		lineageTag: 254302d6-7b01-4b5f-9bf5-10940cdcc359
+		summarizeBy: none
+		sourceColumn: OppID
+
+	column IsActiveDemand
+		dataType: boolean
+		lineageTag: 266772b6-c484-4aaa-b147-1cfa653d4c62
+		summarizeBy: none
+		sourceColumn: IsActiveDemand
+
+	column 'Load Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 09a8a067-0043-45b8-b31d-6322237f5f04
+		summarizeBy: none
+		sourceColumn: Load Date
+
+		variation Variation
+			isDefault
+			relationship: 71c60912-931c-4aa5-b44c-13df71f8399c
+			defaultHierarchy: LocalDateTable_dd89a475-1e50-4c89-afa9-f0a7bfa5aab1.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'TD demand ID'
+		dataType: string
+		lineageTag: 354eeb65-1018-452e-bda7-7e356ba3ec5f
+		summarizeBy: none
+		sourceColumn: TD demand ID
+
+	column RLS_ID
+		dataType: string
+		lineageTag: 6393f735-403d-4eba-b345-3bb025fe9f7c
+		summarizeBy: none
+		sourceColumn: RLS_ID
+
+	column SR_ID_1
+		dataType: string
+		lineageTag: ce84dab0-f266-4813-ac65-5fe8426c6563
+		summarizeBy: none
+		sourceColumn: SR_ID_1
+
+	column SR_ID_2
+		dataType: string
+		lineageTag: ca59c0ce-6905-4e9a-8133-34d15b35bdb0
+		summarizeBy: none
+		sourceColumn: SR_ID_2
+
+	column 'Project Name'
+		dataType: string
+		lineageTag: d0ebeda9-78cd-4dba-a309-f4da0449d1f0
+		summarizeBy: none
+		sourceColumn: Project Name
+
+	column PROJECT_DESCRIPTION
+		dataType: string
+		lineageTag: eebb87b8-9360-46e1-901c-a688821ccde9
+		summarizeBy: none
+		sourceColumn: PROJECT_DESCRIPTION
+
+	column INDENT_CREATED_ON
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 20083945-8959-40fe-8306-94e2526ae5f1
+		summarizeBy: none
+		sourceColumn: INDENT_CREATED_ON
+
+		variation Variation
+			isDefault
+			relationship: ae552465-6b6b-45f7-ae4c-17a9fdd6f7bf
+			defaultHierarchy: LocalDateTable_511451ae-10f6-4be5-a356-edf7987e35ab.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column SERVICE_LINE
+		dataType: string
+		lineageTag: 4a0ff4a1-9c76-452b-a547-1d8f1ff5ca07
+		summarizeBy: none
+		sourceColumn: SERVICE_LINE
+
+	column PRACTICE
+		dataType: string
+		lineageTag: aae59a55-1ed4-4f36-8cda-61aaa15c2d4d
+		summarizeBy: none
+		sourceColumn: PRACTICE
+
+	column SLDU
+		dataType: string
+		lineageTag: 26826f75-6711-4a68-88a1-ea1dcfa2d91a
+		summarizeBy: none
+		sourceColumn: SLDU
+
+	column ESSENTIAL_SKILL
+		dataType: string
+		lineageTag: b8a82221-aa89-4593-a34a-44aca658d0e6
+		summarizeBy: none
+		sourceColumn: ESSENTIAL_SKILL
+
+	column PM_NAME
+		dataType: string
+		lineageTag: f983a831-2fa2-497d-83dc-878cc515557a
+		summarizeBy: none
+		sourceColumn: PM_NAME
+
+	column TM_NAME
+		dataType: string
+		lineageTag: 85862302-5cfe-4d72-896d-fda8ac275700
+		summarizeBy: none
+		sourceColumn: TM_NAME
+
+	column EM
+		dataType: string
+		lineageTag: 28a7ef60-e9d9-445f-b06c-1a1b235f39a9
+		summarizeBy: none
+		sourceColumn: EM
+
+	column 'OPEN POS'
+		dataType: double
+		lineageTag: 4c6636f7-de7f-45b8-8397-6b3fb9764b32
+		summarizeBy: sum
+		sourceColumn: OPEN POS
+
+	column Comments
+		dataType: string
+		lineageTag: d4399137-2a53-4314-a5e4-711223242210
+		summarizeBy: none
+		sourceColumn: Comments
+
+	column Remark
+		dataType: string
+		lineageTag: d50be5e0-ea43-4236-b9ac-21da40f38b25
+		summarizeBy: none
+		sourceColumn: Remark
+
+	column LOCATION
+		dataType: string
+		lineageTag: 1149c103-8781-4509-8fee-0530e7c0b9e1
+		summarizeBy: none
+		sourceColumn: LOCATION
+
+	column DEM_ST_DATE
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 2254582b-0c9f-4c14-9647-7cafc5720248
+		summarizeBy: none
+		sourceColumn: DEM_ST_DATE
+
+		variation Variation
+			isDefault
+			relationship: 923ff3c5-ca30-49f1-9330-2fb71d51014c
+			defaultHierarchy: LocalDateTable_69426c15-2ade-4777-8b11-52c4aa359d3d.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DEM_END_DATE
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 7cdbde9d-5d06-4740-987a-319ef5b8f569
+		summarizeBy: none
+		sourceColumn: DEM_END_DATE
+
+		variation Variation
+			isDefault
+			relationship: 46c9b27b-ca00-4bee-9bdf-71ffdd8c57ba
+			defaultHierarchy: LocalDateTable_ab9a580f-e8f2-49a3-8ee9-96a57b9bc768.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column JOBCODE_2
+		dataType: string
+		lineageTag: c2193887-6116-4c0b-aefb-57d6560f1232
+		summarizeBy: none
+		sourceColumn: JOBCODE_2
+
+	column SR_BAND
+		dataType: string
+		lineageTag: f2aed043-cebe-4cee-8b58-1df7918418b3
+		summarizeBy: none
+		sourceColumn: SR_BAND
+
+	column SR_CLASSIFICATIONS
+		dataType: string
+		lineageTag: c586a416-a66f-4362-8672-70fc9f21c516
+		summarizeBy: none
+		sourceColumn: SR_CLASSIFICATIONS
+
+	column DERIVED_INDENT_COUNTRY
+		dataType: string
+		lineageTag: da9c485a-ef3e-4266-bfb9-491f321321ab
+		summarizeBy: none
+		sourceColumn: DERIVED_INDENT_COUNTRY
+
+	column DERIVED_INDENT_CITY
+		dataType: string
+		lineageTag: 46d3b9d3-2433-4c7e-80c6-9690002db5db
+		summarizeBy: none
+		sourceColumn: DERIVED_INDENT_CITY
+
+	column FPP/FCP/TNM
+		dataType: string
+		lineageTag: 3a43db65-c838-4a6b-b1b1-d2c89e21b0b4
+		summarizeBy: none
+		sourceColumn: FPP/FCP/TNM
+
+	column CURRENT_STATUS
+		dataType: string
+		lineageTag: 4e41aa2c-dc5d-48ee-a391-f510b4225ae5
+		summarizeBy: none
+		sourceColumn: CURRENT_STATUS
+
+	column CURRENT_STATUS_CHANGE_DATE
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 897e8a71-1f84-4c6b-af31-0edeb34e6ef4
+		summarizeBy: none
+		sourceColumn: CURRENT_STATUS_CHANGE_DATE
+
+		variation Variation
+			isDefault
+			relationship: 3ec94286-ba9b-455a-924e-fee3544f61ab
+			defaultHierarchy: LocalDateTable_400d4fc5-5d23-4676-af2c-5841586fb647.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Current_Sub_Status
+		dataType: string
+		lineageTag: 567f3755-74ab-4214-9744-99a71988cf5e
+		summarizeBy: none
+		sourceColumn: Current_Sub_Status
+
+	column IFP_STATUS
+		dataType: string
+		lineageTag: f3b59bbb-8da8-41dd-9852-7c3bfc05ea2f
+		summarizeBy: none
+		sourceColumn: IFP_STATUS
+
+	column IFP_Sub_Status
+		dataType: string
+		lineageTag: e032b53c-900f-454b-8038-4d289cdae9f2
+		summarizeBy: none
+		sourceColumn: IFP_Sub_Status
+
+	column Recruit_TA_STATUS
+		dataType: string
+		lineageTag: 44e52edd-ecfc-4791-a99b-bf69244d2fc1
+		summarizeBy: none
+		sourceColumn: Recruit_TA_STATUS
+
+	column Recruit_Sub_Status
+		dataType: string
+		lineageTag: b29edaab-3272-4a81-b48a-7c8f5fab7274
+		summarizeBy: none
+		sourceColumn: Recruit_Sub_Status
+
+	column Contract_TA_STATUS
+		dataType: string
+		lineageTag: ecee2cbf-62a4-4884-b35f-b59f927bd401
+		summarizeBy: none
+		sourceColumn: Contract_TA_STATUS
+
+	column Contract_Sub_Status
+		dataType: string
+		lineageTag: 6d251f62-4b4a-41db-bddc-7d313f1dfe1f
+		summarizeBy: none
+		sourceColumn: Contract_Sub_Status
+
+	column 'FULFILLMENT MODE'
+		dataType: string
+		lineageTag: 7f1319b6-03d7-445a-98fd-c8e55323c0aa
+		summarizeBy: none
+		sourceColumn: FULFILLMENT MODE
+
+	column 'Base EFD'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: bda05c0d-e5f3-44c5-8db8-f9b4ed58f512
+		summarizeBy: none
+		sourceColumn: Base EFD
+
+		variation Variation
+			isDefault
+			relationship: 7cfd47c3-523b-4f6a-a4cf-a130fc13eba7
+			defaultHierarchy: LocalDateTable_d5e75cb0-9f5a-465e-b98e-e9aad1ae1f64.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Current EFD'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f8cb9f60-eef2-4385-bcbd-3dc7aa23f13f
+		summarizeBy: none
+		sourceColumn: Current EFD
+
+		variation Variation
+			isDefault
+			relationship: d7e1b542-48f7-4399-a7c1-34fc9b4e8e3e
+			defaultHierarchy: LocalDateTable_45ba7f0d-8b97-4155-a928-35bf7377ed6e.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Recruit_TDOJ
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 382c57a3-5fb3-46fd-bf47-ed6dbc068b6c
+		summarizeBy: none
+		sourceColumn: Recruit_TDOJ
+
+		variation Variation
+			isDefault
+			relationship: eb1fb271-5e89-4bad-a404-ba6635145de9
+			defaultHierarchy: LocalDateTable_123cef08-fbe6-4333-8ea0-6255d5669f9a.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Contract_TDOJ
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: cb290a2a-c2b5-4791-b9a6-740388e741ad
+		summarizeBy: none
+		sourceColumn: Contract_TDOJ
+
+		variation Variation
+			isDefault
+			relationship: 23bf2807-6097-4249-a3f4-e9bdf6b06307
+			defaultHierarchy: LocalDateTable_ae0a2c83-1d4a-43d7-b5d0-ada083149c42.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column CRITICALITY
+		dataType: string
+		lineageTag: d4f9c7ed-7675-4f63-8bc8-8da42afd3633
+		summarizeBy: none
+		sourceColumn: CRITICALITY
+
+	column 'High Focus'
+		dataType: string
+		lineageTag: 1ecb1d16-d377-47f9-aafb-4f86756972bd
+		summarizeBy: none
+		sourceColumn: High Focus
+
+	column Category
+		dataType: string
+		lineageTag: 830d3e26-4001-4c52-9d7b-6af4f65403a3
+		summarizeBy: none
+		sourceColumn: Category
+
+	column 'Open or Fullfilled'
+		dataType: string
+		lineageTag: 4ab9108e-a474-40cf-a60a-18df715ed387
+		summarizeBy: none
+		sourceColumn: Open or Fullfilled
+
+	column OPP_ID
+		dataType: string
+		lineageTag: f23ed83a-d866-4f82-bdad-fda1241a298b
+		summarizeBy: none
+		sourceColumn: OPP_ID
+
+	column INDENT_STATUS
+		dataType: string
+		lineageTag: 268b1d54-c6cb-4b80-97a5-7ce6ddffdd4f
+		summarizeBy: none
+		sourceColumn: INDENT_STATUS
+
+	column 'Status Age'
+		dataType: double
+		lineageTag: b8c436aa-1b48-4e2b-b09d-7305befcc5d5
+		summarizeBy: sum
+		sourceColumn: Status Age
+
+	column 'Status Age Bucket'
+		dataType: string
+		lineageTag: e21066e8-0252-4a76-afdc-7508076cea6d
+		summarizeBy: none
+		sourceColumn: Status Age Bucket
+
+	column 'Demand Age'
+		dataType: double
+		lineageTag: 37905572-c45b-4cff-9f20-6323e32a4990
+		summarizeBy: sum
+		sourceColumn: Demand Age
+
+	column 'Demand Age Bucket'
+		dataType: string
+		lineageTag: efda1da9-3396-4f0e-8f31-e50bff830afe
+		summarizeBy: none
+		sourceColumn: Demand Age Bucket
+
+	column SL_DM_NAME
+		dataType: string
+		lineageTag: 20cab20b-3389-463e-a592-8efe576de5ae
+		summarizeBy: none
+		sourceColumn: SL_DM_NAME
+
+	column 'Demand Type'
+		dataType: string
+		lineageTag: de6a486d-eb2d-451e-8f2a-7c81ce7180d1
+		summarizeBy: none
+		sourceColumn: Demand Type
+
+	partition OIR = m
+		mode: import
+		source =
+				let
+				    Files    = Table.SelectRows(SharePoint.Files(FeedSite, [ApiVersion = 15]), each Text.Contains([Folder Path], "/PI_Feed/oir/") and [Extension] = ".csv" and not Text.StartsWith([Name], "_")),
+				    Parsed   = Table.AddColumn(Files, "Data", each Table.PromoteHeaders(Csv.Document([Content], [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true])),
+				    Combined = Table.Combine(Parsed[Data]),
+				    Typed    = Table.TransformColumnTypes(Combined, {{"LoadDate", type date}, {"DemandID", type text}, {"DemandKey", type text}, {"ProjectCode", type text}, {"OppID", type text}, {"IsActiveDemand", type logical}, {"Load Date", type date}, {"TD demand ID", type text}, {"RLS_ID", type text}, {"SR_ID_1", type text}, {"SR_ID_2", type text}, {"Project Name", type text}, {"PROJECT_DESCRIPTION", type text}, {"INDENT_CREATED_ON", type date}, {"SERVICE_LINE", type text}, {"PRACTICE", type text}, {"SLDU", type text}, {"ESSENTIAL_SKILL", type text}, {"PM_NAME", type text}, {"TM_NAME", type text}, {"EM", type text}, {"OPEN POS", type number}, {"Comments", type text}, {"Remark", type text}, {"LOCATION", type text}, {"DEM_ST_DATE", type date}, {"DEM_END_DATE", type date}, {"JOBCODE_2", type text}, {"SR_BAND", type text}, {"SR_CLASSIFICATIONS", type text}, {"DERIVED_INDENT_COUNTRY", type text}, {"DERIVED_INDENT_CITY", type text}, {"FPP/FCP/TNM", type text}, {"CURRENT_STATUS", type text}, {"CURRENT_STATUS_CHANGE_DATE", type date}, {"Current_Sub_Status", type text}, {"IFP_STATUS", type text}, {"IFP_Sub_Status", type text}, {"Recruit_TA_STATUS", type text}, {"Recruit_Sub_Status", type text}, {"Contract_TA_STATUS", type text}, {"Contract_Sub_Status", type text}, {"FULFILLMENT MODE", type text}, {"Base EFD", type date}, {"Current EFD", type date}, {"Recruit_TDOJ", type date}, {"Contract_TDOJ", type date}, {"CRITICALITY", type text}, {"High Focus", type text}, {"Category", type text}, {"Open or Fullfilled", type text}, {"OPP_ID", type text}, {"INDENT_STATUS", type text}, {"Status Age", type number}, {"Status Age Bucket", type text}, {"Demand Age", type number}, {"Demand Age Bucket", type text}, {"SL_DM_NAME", type text}, {"Demand Type", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
